@@ -79,3 +79,34 @@ export async function sendFollowUpApi({ leadId, channel, message }) {
 
   return response.json();
 }
+
+export async function generateCampaignApi(leads) {
+  const payload = {
+    leads: leads.map((lead) => ({
+      name: lead.name,
+      company: lead.company,
+      tier:
+        lead.tier ||
+        (lead.score >= 80 ? 'Hot' : lead.score >= 50 ? 'Warm' : 'Cold'),
+      dealValue: Number(lead.value ?? lead.dealValue ?? 0),
+      keySignal: lead.signal || lead.keySignal || '',
+      reasons: Array.isArray(lead.scoreReasons)
+        ? lead.scoreReasons
+        : lead.reasons || [],
+      daysStalled: Number(lead.daysStalled ?? (lead.atRisk ? 3 : 0)),
+      status: lead.status || 'Pending Action',
+    })),
+  };
+
+  const response = await fetch(`${API_BASE_URL}/api/generate-campaign`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(await parseErrorMessage(response));
+  }
+
+  return response.json();
+}

@@ -13,6 +13,7 @@ export const INITIAL_LEADS = [
       'High-value enterprise deal ($36,000) with VP-level sponsor',
     ],
     atRisk: false,
+    daysStalled: 0,
     status: 'Pending Action',
   },
   {
@@ -29,6 +30,7 @@ export const INITIAL_LEADS = [
       'Strong expansion fit ($28,500) for LinearFlow SDR workflow',
     ],
     atRisk: true,
+    daysStalled: 3,
     status: 'Pending Action',
   },
   {
@@ -93,6 +95,7 @@ export const INITIAL_LEADS = [
       'Mid-tier team plan ($14,500) needing flexible seat terms',
     ],
     atRisk: true,
+    daysStalled: 4,
     status: 'Pending Action',
   },
   {
@@ -109,6 +112,7 @@ export const INITIAL_LEADS = [
       'Founder-led team ($11,500) comparing automated follow-up tools',
     ],
     atRisk: true,
+    daysStalled: 5,
     status: 'Pending Action',
   },
   {

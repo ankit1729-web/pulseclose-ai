@@ -41,7 +41,9 @@ export function TopHeader({
             <h1 className="text-title-lg font-title-lg text-on-surface whitespace-nowrap">
               {activeView === 'analytics'
                 ? 'Pipeline Analytics'
-                : 'Lead Intelligence'}
+                : activeView === 'campaigns'
+                  ? 'Objection-to-Campaigns'
+                  : 'Lead Intelligence'}
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-label-md font-label-md whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
@@ -61,6 +63,17 @@ export function TopHeader({
               }`}
             >
               Leads
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectView('campaigns')}
+              className={`px-2 py-1 rounded text-label-md font-label-md whitespace-nowrap ${
+                activeView === 'campaigns'
+                  ? 'bg-surface-container-lowest text-primary font-semibold shadow-sm'
+                  : 'text-on-surface-variant'
+              }`}
+            >
+              Campaigns
             </button>
             <button
               type="button"
