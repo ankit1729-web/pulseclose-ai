@@ -1,0 +1,285 @@
+{
+  "LeadAnalysis": {
+    "$defs": {
+      "DraftCollection": {
+        "properties": {
+          "email": {
+            "$ref": "#/$defs/EmailDrafts"
+          },
+          "whatsapp": {
+            "$ref": "#/$defs/WhatsAppDrafts"
+          }
+        },
+        "required": [
+          "email",
+          "whatsapp"
+        ],
+        "title": "DraftCollection",
+        "type": "object"
+      },
+      "EmailDrafts": {
+        "properties": {
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "professional": {
+            "title": "Professional",
+            "type": "string"
+          },
+          "friendly": {
+            "title": "Friendly",
+            "type": "string"
+          },
+          "urgent": {
+            "title": "Urgent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "professional",
+          "friendly",
+          "urgent"
+        ],
+        "title": "EmailDrafts",
+        "type": "object"
+      },
+      "WhatsAppDrafts": {
+        "properties": {
+          "professional": {
+            "title": "Professional",
+            "type": "string"
+          },
+          "friendly": {
+            "title": "Friendly",
+            "type": "string"
+          },
+          "urgent": {
+            "title": "Urgent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "professional",
+          "friendly",
+          "urgent"
+        ],
+        "title": "WhatsAppDrafts",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "score": {
+        "description": "Lead score from 0 to 100",
+        "maximum": 100,
+        "minimum": 0,
+        "title": "Score",
+        "type": "integer"
+      },
+      "tier": {
+        "enum": [
+          "Hot",
+          "Warm",
+          "Cold"
+        ],
+        "title": "Tier",
+        "type": "string"
+      },
+      "keySignal": {
+        "description": "Short 5-8 word summary like 'Visited pricing 4x \u2022 Stalled 3d'",
+        "title": "Keysignal",
+        "type": "string"
+      },
+      "reasons": {
+        "description": "Exactly 3 crisp bullet points explaining why this score was given",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reasons",
+        "type": "array"
+      },
+      "isAtRisk": {
+        "description": "True if Hot/Warm lead has not replied in 3+ days",
+        "title": "Isatrisk",
+        "type": "boolean"
+      },
+      "drafts": {
+        "$ref": "#/$defs/DraftCollection"
+      }
+    },
+    "required": [
+      "score",
+      "tier",
+      "keySignal",
+      "reasons",
+      "isAtRisk",
+      "drafts"
+    ],
+    "title": "LeadAnalysis",
+    "type": "object"
+  },
+  "CampaignPlan": {
+    "$defs": {
+      "ContentAsset": {
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "format": {
+            "description": "e.g., Security & ROI One-Pager, Executive Playbook, Interactive Checklist",
+            "title": "Format",
+            "type": "string"
+          },
+          "keyPoints": {
+            "description": "Exactly 3 actionable key points addressing the top objections",
+            "items": {
+              "type": "string"
+            },
+            "title": "Keypoints",
+            "type": "array"
+          }
+        },
+        "required": [
+          "title",
+          "format",
+          "keyPoints"
+        ],
+        "title": "ContentAsset",
+        "type": "object"
+      },
+      "LinkedInAd": {
+        "properties": {
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "cta": {
+            "title": "Cta",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "body",
+          "cta"
+        ],
+        "title": "LinkedInAd",
+        "type": "object"
+      },
+      "ObjectionItem": {
+        "properties": {
+          "objection": {
+            "description": "Recurring blocker or buyer objection detected across leads",
+            "title": "Objection",
+            "type": "string"
+          },
+          "affectedCount": {
+            "description": "Number of leads affected by this objection",
+            "minimum": 0,
+            "title": "Affectedcount",
+            "type": "integer"
+          },
+          "revenueAtRisk": {
+            "description": "Total USD deal value of affected leads",
+            "minimum": 0,
+            "title": "Revenueatrisk",
+            "type": "number"
+          },
+          "insight": {
+            "description": "Concise diagnosis explaining why this blocker stalls deals",
+            "title": "Insight",
+            "type": "string"
+          }
+        },
+        "required": [
+          "objection",
+          "affectedCount",
+          "revenueAtRisk",
+          "insight"
+        ],
+        "title": "ObjectionItem",
+        "type": "object"
+      },
+      "SocialPost": {
+        "properties": {
+          "day": {
+            "description": "e.g., Day 1, Day 3, Day 5",
+            "title": "Day",
+            "type": "string"
+          },
+          "platform": {
+            "description": "e.g., LinkedIn, X / Twitter",
+            "title": "Platform",
+            "type": "string"
+          },
+          "hook": {
+            "title": "Hook",
+            "type": "string"
+          },
+          "postCopy": {
+            "title": "Postcopy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "platform",
+          "hook",
+          "postCopy"
+        ],
+        "title": "SocialPost",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "campaignName": {
+        "description": "Catchy, specific B2B recovery campaign name",
+        "title": "Campaignname",
+        "type": "string"
+      },
+      "targetSegment": {
+        "description": "e.g., Stalled Enterprise & Warm SaaS Buyers",
+        "title": "Targetsegment",
+        "type": "string"
+      },
+      "topObjections": {
+        "description": "Exactly 3 top recurring objections/blockers ranked by revenue impact",
+        "items": {
+          "$ref": "#/$defs/ObjectionItem"
+        },
+        "title": "Topobjections",
+        "type": "array"
+      },
+      "linkedinAd": {
+        "$ref": "#/$defs/LinkedInAd"
+      },
+      "contentAsset": {
+        "$ref": "#/$defs/ContentAsset"
+      },
+      "socialSequence": {
+        "description": "Exactly 3 sequential social posts designed to overcome the blockers",
+        "items": {
+          "$ref": "#/$defs/SocialPost"
+        },
+        "title": "Socialsequence",
+        "type": "array"
+      }
+    },
+    "required": [
+      "campaignName",
+      "targetSegment",
+      "topObjections",
+      "linkedinAd",
+      "contentAsset",
+      "socialSequence"
+    ],
+    "title": "CampaignPlan",
+    "type": "object"
+  }
+}
